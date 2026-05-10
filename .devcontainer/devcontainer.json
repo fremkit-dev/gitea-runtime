@@ -1,0 +1,12 @@
+{
+  "name": "Gitea",
+  "image": "mcr.microsoft.com/devcontainers/go:1.22@sha256:9d5f23d9cb2f27e71144d793368b231471a21b78e1a2cdbb593715d021bc020b",
+  "remoteUser": "vscode",
+  "containerEnv": { "GITEA_CUSTOM": "/workspace/gitea-data/custom" },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Gitea", "onAutoForward": "openBrowser" }
+  },
+  "postStartCommand": "GITEA_WORK_DIR=/workspace/gitea-data gitea web --port 3000 &",
+  "postCreateCommand": "mkdir -p /workspace/gitea-data && curl -sSL -o /usr/local/bin/gitea https://dl.gitea.com/gitea/1.22.6/gitea-1.22.6-linux-amd64 && chmod +x /usr/local/bin/gitea"
+}
